@@ -1,10 +1,13 @@
 Welcome to the namsor-tools-v2 wiki!
 
-# understanding classification output
-Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
+# classification
+NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
 
-# classifiers : gender, origin, diaspora, US 'race'/ethnicity 
+# classifiers 
+NamSor V2 provides several different classifiers : gender, origin, diaspora, US 'race'/ethnicity ... each learns from each other's input and provides specific taxonomies. 
+
 ## gender 
+NamSor aims to offer the best accuracy on predicting likely gender from names on a global scale : not just for US and European names, but also Asian, African ... in all languages and alphabets. 
 
 ### inferring gender from names, with no geographic context
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
