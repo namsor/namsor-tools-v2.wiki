@@ -47,3 +47,22 @@ id15|Robert|Durieux|FR|male|7.162120388463375|-1.0|2
 id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 ```
 
+## origin
+This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. 
+
+Input :
+```
+John W.|Smith
+Mary|Smith
+Elena|Rossi
+Robert|Durieux
+```
+Output :
+```
+#uid|firstName|lastName|countryOrigin|countryOriginAlt|countryOriginScore|rowId
+uid2|Elena|Rossi|IT|FR|14.848086484203032|0
+uid3|Robert|Durieux|FR|BE|39.63483415843564|1
+uid0|John W.|Smith|GB|IE|21.09482904145537|2
+uid1|Mary|Smith|GB|IE|12.87667003646059|3
+```
+
