@@ -1,10 +1,14 @@
 Welcome to the namsor-tools-v2 wiki!
 
-# gender 
+# understanding classification output
+Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
 
+# classifiers : gender, origin, diaspora, US 'race'/ethnicity 
+## gender 
+
+### inferring gender from names, with no geographic context
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
 
-## inferring gender from names, with no geographic context
 Input :
 ```
 John W.|Smith
