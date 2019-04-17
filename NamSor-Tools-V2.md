@@ -4,16 +4,15 @@ Welcome to the namsor-tools-v2 wiki!
 
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
 
-## gender input (no geographic context)
+## inferring gender from names, with no geographic context
+Input :
 ```
 John W.|Smith
 Mary|Smith
 Elena|Rossi
 Robert|Durieux
 ```
-## gender output
-
-This is an example for gender output : 
+Output :
 ```
 #uid|firstName|lastName|likelyGender|likelyGenderScore|genderScale|rowId
 uid2|Elena|Rossi|female|6.053053604522956|1.0|0
