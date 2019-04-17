@@ -105,3 +105,26 @@ id12|John W.|Smith|US|W_NL|B_NL|2.783278508661135|2
 id15|Robert|Durieux|US|W_NL|B_NL|1.8889062776993453|3
 ```
 
+## parse
+This classification model is a utility for parsing full names (ex. John Smith or Smith, John) into the first and last name components. The system will detect which part is more likely a given name or a family name, and decide where to split in complex cases (such as aristocratic names, composed names, etc.) 
+
+Input :
+```
+John W. Smith
+Mary Smith
+Elena Rossi
+Robert Durieux
+Durieux Robert
+Smith Mary
+```
+Output :
+```
+#uid|fullName|firstNameParsed|lastNameParsed|nameParserType|nameParserTypeAlt|nameParserTypeScore|rowId
+uid4|Durieux Robert|Robert|Durieux|LN1FN1|null|8.984422928615022|0
+uid5|Smith Mary|Mary|Smith|LN1FN1|null|8.313637255008238|1
+uid2|Elena Rossi|Elena|Rossi|FN1LN1|null|7.534662622281973|2
+uid3|Robert Durieux|Robert|Durieux|FN1LN1|null|8.429672146707018|3
+uid0|John W. Smith|John W.|Smith|FN2LN1|null|16.30796669777909|4
+uid1|Mary Smith|Mary|Smith|FN1LN1|null|7.758738464551846|5
+```
+
