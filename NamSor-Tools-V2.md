@@ -1,7 +1,7 @@
 Welcome to the namsor-tools-v2 wiki!
 
 # classification
-NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
+NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. The score is not yet normalized to a [0-1] range. We are currently working on a method to normalize the score and relate it to precision/recall, please inquire if you need more information about this. 
 
 # classifiers 
 NamSor V2 provides several different classifiers : gender, origin, diaspora, US 'race'/ethnicity ... each classifier learns from each other's input and outputs classification according to a specific taxonomy. 
@@ -64,5 +64,44 @@ uid2|Elena|Rossi|IT|FR|14.848086484203032|0
 uid3|Robert|Durieux|FR|BE|39.63483415843564|1
 uid0|John W.|Smith|GB|IE|21.09482904145537|2
 uid1|Mary|Smith|GB|IE|12.87667003646059|3
+```
+
+## diaspora
+This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. 
+
+Input :
+```
+id12|John W.|Smith|US
+id13|Mary|Smith|GB
+id14|Elena|Rossi|IT
+id15|Robert|Durieux|FR
+```
+Output :
+```
+#uid|firstName|lastName|countryIso2|ethnicity|ethnicityAlt|ethnicityScore|rowId
+id13|Mary|Smith|GB|British|Irish|12.348217311566847|0
+id12|John W.|Smith|US|British|Irish|27.307137947726286|1
+id15|Robert|Durieux|FR|French|Jewish|75.65330992570755|2
+id14|Elena|Rossi|IT|Italian|Portuguese|46.084654576433834|3
+```
+
+## US 'race'/ethnicity
+This classification model infers the US 'race' / ethnicity from a US name. The geographic context HAS TO BE 'US', or the model will fail. 
+
+
+Input :
+```
+id12|John W.|Smith|US
+id15|Robert|Durieux|US
+id16|Jordan|Jackson|US
+id17|Carmen|Garcia|US
+```
+Output :
+```
+#uid|firstName|lastName|countryIso2|raceEthnicity|raceEthnicityAlt|raceEthnicityScore|rowId
+id17|Carmen|Garcia|US|HL|A|10.32374080384995|0
+id16|Jordan|Jackson|US|B_NL|W_NL|1.9105209599712982|1
+id12|John W.|Smith|US|W_NL|B_NL|2.783278508661135|2
+id15|Robert|Durieux|US|W_NL|B_NL|1.8889062776993453|3
 ```
 
