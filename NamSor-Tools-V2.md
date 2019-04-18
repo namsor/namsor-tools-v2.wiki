@@ -1,7 +1,20 @@
 Welcome to the namsor-tools-v2 wiki!
 
 # classification
-NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. The score is not yet normalized to a [0-1] range. We are currently working on a method to normalize the score and relate it to precision/recall, please inquire if you need more information about this. 
+NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. The score is not yet normalized to a [0-1] range. We are currently working on a method to normalize the score and relate it to precision/recall. For example, to determine Gender of names in the US, with score>0, we have a 95% precision and 100% recall. By filtering score>1, we can increase the precision (at the cost of reducing the recall).
+```
+Mapping Rounded Gender Score to Precision and Recall :
+======================================================
+SCORE	PREC.	RECALL
+0	95%	100%
+1	96%	98%
+2	97%	93%
+3	97%	86%
+4	98%	73%
+5	99%	56%
+6	99%	40%
+7	99%	25%
+```
 
 # classifiers 
 NamSor V2 provides several different classifiers : gender, origin, diaspora, US 'race'/ethnicity ... each classifier learns from each other's input and outputs classification according to a specific taxonomy. 
