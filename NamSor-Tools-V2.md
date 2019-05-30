@@ -61,7 +61,8 @@ id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 ```
 
 ## origin
-This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. 
+This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. The taxonomy is similar to NamSor Origin V1 (https://api.namsor.com/onomastics/api/json/taxonomy/origin).
+
 
 Input :
 ```
@@ -80,7 +81,7 @@ uid1|Mary|Smith|GB|IE|12.87667003646059|3
 ```
 
 ## diaspora
-This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. 
+This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. The taxonomy is similar to NamSor Diaspora V1 (https://api.namsor.com/onomastics/api/json/taxonomy/diaspora).
 
 Input :
 ```
@@ -99,8 +100,7 @@ id14|Elena|Rossi|IT|Italian|Portuguese|46.084654576433834|3
 ```
 
 ## US 'race'/ethnicity
-This classification model infers the US 'race' / ethnicity from a US name. The geographic context HAS TO BE 'US', or the model will fail. 
-
+This classification model infers the US 'race' / ethnicity from a US name. The geographic context HAS TO BE 'US', or the model will fail. This model outputs race/ethnicity according to US Census taxonomy W_NL (white, non latino), HL (hispano latino), A (asian, non latino), B_NL (black, non latino).
 
 Input :
 ```
