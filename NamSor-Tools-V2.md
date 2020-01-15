@@ -1,7 +1,11 @@
 Welcome to the namsor-tools-v2 wiki!
 
 # classification
-NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. The score is not yet normalized to a [0-1] range. We are currently working on a method to normalize the score and relate it to precision/recall. For example, to determine Gender of names in the US, with score>0, we have a 95% precision and 100% recall. By filtering score>1, we can increase the precision (at the cost of reducing the recall).
+NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
+
+For most classifiers, we also use a validation dataset to calibrate the probability estimates with actual precision / recall, then return calibratedProbability that can directly be read as a probability. 
+
+For example, to determine Gender of names in the US, with score>0, we have a 95% precision and 100% recall. By filtering score>1, you can exclude ambiguous names and increase the precision (at the cost of reducing the recall).
 ```
 Mapping Rounded Gender Score to Precision and Recall :
 ======================================================
@@ -21,6 +25,13 @@ NamSor V2 provides several different classifiers : gender, origin, diaspora, US 
 
 ## gender 
 NamSor aims to offer the best accuracy on predicting likely gender from names on a global scale : not just for US and European names, but also Asian, African ... in all languages and alphabets. 
+
+The taxonomy classes are
+https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_gender
+This is a binary classifier, but the results are probability estimates. Other non-binary gender may exist which should be accounted for using other methods (ex. survey).
+
+Additional documentation (PDF) :
+https://www.dropbox.com/s/1x8vjsmjj4dvs0t/NamSor_Gender_API_Documentation_v207.pdf
 
 ### inferring gender from names, with no geographic context
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
@@ -59,10 +70,16 @@ id12|John W.|Smith|US|male|8.436845363426315|-1.0|1
 id15|Robert|Durieux|FR|male|7.162120388463375|-1.0|2
 id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 ```
+## country
+This classification model infers the likely country of residence, based on the full name alone.
+The taxonomy classes are
+https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalfullname_country
+
 
 ## origin
-This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. The taxonomy is similar to NamSor Origin V1 (https://api.namsor.com/onomastics/api/json/taxonomy/origin).
-
+This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. 
+The taxonomy classes are :
+https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_origin_country
 
 Input :
 ```
@@ -81,7 +98,9 @@ uid1|Mary|Smith|GB|IE|12.87667003646059|3
 ```
 
 ## diaspora
-This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. The taxonomy is similar to NamSor Diaspora V1 (https://api.namsor.com/onomastics/api/json/taxonomy/diaspora).
+This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. 
+The taxonomy classes are :
+https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_country_diaspora
 
 Input :
 ```
@@ -101,6 +120,8 @@ id14|Elena|Rossi|IT|Italian|Portuguese|46.084654576433834|3
 
 ## US 'race'/ethnicity
 This classification model infers the US 'race' / ethnicity from a US name. The geographic context HAS TO BE 'US', or the model will fail. This model outputs race/ethnicity according to US Census taxonomy W_NL (white, non latino), HL (hispano latino), A (asian, non latino), B_NL (black, non latino).
+The taxonomy classes are :
+https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_us_race_ethnicity
 
 Input :
 ```
