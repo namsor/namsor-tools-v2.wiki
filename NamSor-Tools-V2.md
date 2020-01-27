@@ -30,8 +30,6 @@ The taxonomy classes are
 https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_gender
 This is a binary classifier, but the results are probability estimates. Other non-binary gender may exist which should be accounted for using other methods (ex. survey).
 
-Additional documentation (PDF) :
-https://www.dropbox.com/s/1x8vjsmjj4dvs0t/NamSor_Gender_API_Documentation_v207.pdf
 
 ### inferring gender from names, with no geographic context
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
