@@ -1,5 +1,28 @@
 Welcome to the namsor-tools-v2 wiki!
 
+# Release Notes
+NamSorAPIv2.0.9 (2020-03-15)
+- Diaspora API improvements for US, FR
+
+NamSorAPIv2.0.8 (2020-01-04)
+- Updated Naive Bayes Classifier library to refactored JNBC (v2.0.4)
+- Diaspora API : Fix bias towards classifying Eastern European and some Middle Eastern names to Jewish
+https://github.com/namsor/namsor-tools-v2/issues/4
+
+NamSorAPIv2.0.7 (2019-11-24) 
+- The probability calibration is no longer based on the Score, but based on the probability estimates.
+
+NamSorAPIv2.0.6 (2019-10-25)
+- Gender API : Fix issue where probability could be between 0.33 and 0.5; with a low score, the probability should be 0.5 (corresponding to randomly choosing Male/Female).
+https://github.com/namsor/namsor-tools-v2/issues/6
+
+NamSorAPIv2.0.5 (2019-07-21) 
+- Added a calibrated probability based on the Score and a validation set
+
+2019-06-30 : NamSorAPIv2.0.4
+- Gender API : Improvements on Chinese names
+- Chinese API : Specific API end-points for https://chinese-names.app/
+
 
 # classification
 NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the other alternatives. 
@@ -160,26 +183,3 @@ uid3|Robert Durieux|Robert|Durieux|FN1LN1|null|8.429672146707018|3
 uid0|John W. Smith|John W.|Smith|FN2LN1|null|16.30796669777909|4
 uid1|Mary Smith|Mary|Smith|FN1LN1|null|7.758738464551846|5
 ```
-# Release Notes
-NamSorAPIv2.0.9 (2020-03-15)
-- Diaspora API improvements for US, FR
-
-NamSorAPIv2.0.8 (2020-01-04)
-- Updated Naive Bayes Classifier library to refactored JNBC (v2.0.4)
-- Diaspora API : Fix bias towards classifying Eastern European and some Middle Eastern names to Jewish
-https://github.com/namsor/namsor-tools-v2/issues/4
-
-NamSorAPIv2.0.7 (2019-11-24) 
-- The probability calibration is no longer based on the Score, but based on the probability estimates.
-
-NamSorAPIv2.0.6 (2019-10-25)
-- Gender API : Fix issue where probability could be between 0.33 and 0.5; with a low score, the probability should be 0.5 (corresponding to randomly choosing Male/Female).
-https://github.com/namsor/namsor-tools-v2/issues/6
-
-NamSorAPIv2.0.5 (2019-07-21) 
-- Added a calibrated probability based on the Score and a validation set
-
-2019-06-30 : NamSorAPIv2.0.4
-- Gender API : Improvements on Chinese names
-- Chinese API : Specific API end-points for https://chinese-names.app/
-
