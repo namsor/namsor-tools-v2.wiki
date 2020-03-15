@@ -1,9 +1,38 @@
 Welcome to the namsor-tools-v2 wiki!
 
-# classification
-NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the second best alternative. 
+# Releases 
+NamSorAPIv2.0.9 (2020-03-15)
+============================
+- Diaspora API improvements for US, FR
 
-For most classifiers, we also use a validation dataset to calibrate the probability estimates with actual precision / recall, then return calibratedProbability that can directly be read as a probability. 
+NamSorAPIv2.0.8 (2020-01-04)
+============================
+- Updated Naive Bayes Classifier library to refactored JNBC (v2.0.4)
+- Diaspora API : Fix bias towards classifying Eastern European and some Middle Eastern names to Jewish
+https://github.com/namsor/namsor-tools-v2/issues/4
+
+NamSorAPIv2.0.7 (2019-11-24) 
+============================
+- The probability calibration is no longer based on the Score, but based on the probability estimates.
+
+NamSorAPIv2.0.6 (2019-10-25)
+============================
+- Gender API : Fix issue where probability could be between 0.33 and 0.5; with a low score, the probability should be 0.5 (corresponding to randomly choosing Male/Female).
+https://github.com/namsor/namsor-tools-v2/issues/6
+
+NamSorAPIv2.0.5 (2019-07-21) 
+============================
+- Added a calibrated probability based on the Score and a validation set
+
+2019-06-30 : NamSorAPIv2.0.4
+============================
+- Gender API : Improvements on Chinese names
+- Chinese API : Specific API end-points for https://chinese-names.app/
+
+# classification
+NamSor V2 uses Naive Bayes, a class of algorithms which is excellent at classification. Each classifier will output a SCORE, which is based on the relative probability between the predicted value and the other alternatives. 
+
+For most classifiers, we also use a validation dataset to calibrate the probability estimates with actual precision / recall, then return calibratedProbability that can directly be read as a probability. The calibratedProbabilityAlt corresponds to getting the first choice OR the best alternative right. 
 
 For example, to determine Gender of names in the US, with score>0, we have a 95% precision and 100% recall. By filtering score>1, you can exclude ambiguous names and increase the precision (at the cost of reducing the recall).
 ```
