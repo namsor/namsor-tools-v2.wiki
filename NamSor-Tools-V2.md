@@ -47,7 +47,7 @@ SCORE	PREC.	RECALL
 # classifiers 
 NamSor V2 provides several different classifiers : gender, origin, diaspora, US 'race'/ethnicity ... each classifier learns from each other's input and outputs classification according to a specific taxonomy. 
 
-## gender 
+# gender classifier
 NamSor aims to offer the best accuracy on predicting likely gender from names on a global scale : not just for US and European names, but also Asian, African ... in all languages and alphabets. 
 
 The taxonomy classes are
@@ -55,7 +55,7 @@ https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_gender
 This is a binary classifier, but the results are probability estimates. Other non-binary gender may exist which should be accounted for using other methods (ex. survey).
 
 
-### inferring gender from names, with no geographic context
+## inferring gender from names, with no geographic context
 If you append gender to a simple list of first and last names (ex. John|Smith), without any geographic context, the software will try to detect automatically the geographic context from the last name. 
 
 Input :
@@ -74,7 +74,7 @@ uid0|John W.|Smith|male|8.436845363426315|-1.0|2
 uid1|Mary|Smith|female|4.349891771969253|1.0|3
 ```
 
-### inferring gender from names, with a geographic context
+## inferring gender from names, with a geographic context
 The recommended input format is to specify a unique ID and a geographic context (if known) as a countryIso2 code.
 
 Input :
@@ -92,7 +92,7 @@ id12|John W.|Smith|US|male|8.436845363426315|-1.0|1
 id15|Robert|Durieux|FR|male|7.162120388463375|-1.0|2
 id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 ```
-### gender data output
+## gender data output
 {
   "id": null,
   "firstName": "John",
@@ -110,13 +110,51 @@ id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 | likelyGender| male | The likely gender : male or female |
 | probabilityCalibrated | 0.99 | The calibrated probability : 0.5 is Unknown, +1 is sure |
 | genderScale | -0.99 | The scale is -1..0..+1 and is based on the probability (Probability = 0.5 -> Scale = 0; Gender = Male & Probabilty = 1 -> Scale = -1; Gender = Female & Probability = 1 -> Scale = +1) |
-| score | 41 | A non calibrated Score (use Probability instead) |
+| score | 41 | A non calibrated Score (use Probability instead) : score = Math.log(getProbaFirst() / getProbaNotFirst()) maxed to 100 |
 
-## country
+# country classifier
 This classification model infers the likely country of residence, based on the full name alone.
 The taxonomy classes are
 https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalfullname_country
 
+## country data output
+{
+  "id": null,
+  "name": "Jing Cao",
+  "score": 33.88839357879743,
+  "country": "CN",
+  "countryAlt": "TW",
+  "region": "Asia",
+  "topRegion": "Asia",
+  "subRegion": "Eastern Asia",
+  "countriesTop": [
+    "CN",
+    "TW",
+    "HK",
+    "SG",
+    "KR",
+    "PH",
+    "MO",
+    "VN",
+    "KH",
+    "AU"
+  ],
+  "probabilityCalibrated": 0.8966946013357358,
+  "probabilityAltCalibrated": 0.9205811403508772
+}
+
+| Field  | Example | Description |
+| ------------- | ------------- | ------------- |
+| id  | ref12315  | The input identifier |
+| name | Jing Cao | The input full name |
+| country | CN | The likely residence country ISO2 code, which CAN include melting-pot countries |
+| countryAlt | TW | The best alternative residence country |
+| region | Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| topRegion | Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| subRegion | Eastern Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| countriesTop | CN, TW, HK... | The top 10 likely residence country ISO2 codes |
+| probabilityCalibrated | .89 | The calibrated probability of having guessed right the country of residence (CN) |
+| probabilityCalibratedAlt | 0.92 | The calibrated probability of having guessed right the country of residence as either CN or TW. |
 
 ## origin
 This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. 
