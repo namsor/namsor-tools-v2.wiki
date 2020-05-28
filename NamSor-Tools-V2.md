@@ -92,6 +92,26 @@ id12|John W.|Smith|US|male|8.436845363426315|-1.0|1
 id15|Robert|Durieux|FR|male|7.162120388463375|-1.0|2
 id14|Elena|Rossi|IT|female|5.555580235429088|1.0|3
 ```
+### gender data output
+{
+  "id": null,
+  "firstName": "John",
+  "lastName": "Smith",
+  "likelyGender": "male",
+  "genderScale": -0.9918105205926329,
+  "score": 41.11285807293116,
+  "probabilityCalibrated": 0.9959052602963164
+}
+| Field  | Example | Description |
+| ------------- | ------------- | ------------- |
+| id  | ref12315  | The input identifier |
+| firstName  | John  | The input given name / firstName |
+| lastName | Smith | The input family name / surname / lastName |
+| likelyGender| male | The likely gender : male or female |
+| probabilityCalibrated | 0.99 | The calibrated probability : 0.5 is Unknown, +1 is sure |
+| genderScale | -0.99 | The scale is -1..0..+1 and is based on the probability (Probability = 0.5 -> Scale = 0; Gender = Male & Probabilty = 1 -> Scale = -1; Gender = Female & Probability = 1 -> Scale = +1) |
+| score | 41 | A non calibrated Score (use Probability instead) |
+
 ## country
 This classification model infers the likely country of residence, based on the full name alone.
 The taxonomy classes are
