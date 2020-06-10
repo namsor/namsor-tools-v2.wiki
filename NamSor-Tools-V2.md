@@ -1,6 +1,17 @@
 Welcome to the namsor-tools-v2 wiki!
 
+In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
+
 # Release Notes
+NamSorAPIv2.0.10 (2020-06-08)
+- Gender, Origin, Country improvements for NON-LATIN Scripts (CYRILLIC, ARABIC, etc.) ; General improvements on precision/recall for all scripts, slight reduction in precision/recall for LATIN.
+- Gender for parsed names with only initials (ex. J. Smith) now return a probability close to 0.5
+https://github.com/namsor/namsor-tools-v2/issues/10
+- Prepared a specific API for Japanese Names (not active yet)
+- Other bug fixes,
+https://github.com/namsor/namsor-tools-v2/issues/9
+https://github.com/namsor/namsor-tools-v2/issues/8
+
 NamSorAPIv2.0.9 (2020-03-15)
 - Diaspora API improvements for US, FR
 
