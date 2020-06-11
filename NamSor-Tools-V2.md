@@ -4,7 +4,7 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 NamSorAPIv2.0.10 (2020-06-08)
-- Gender, Origin, Country improvements for NON-LATIN Scripts (CYRILLIC, ARABIC, etc.) ; General improvements on precision/recall for all scripts (CYRILLIC, HAN, ARABIC, KATAKANA, HANGUL, GREEK, BENGALI, ARMENIAN, DEVANAGARI, TAMIL, GEORGIAN, TELUGU, ORIYA, ...)
+- Gender, Origin, Country improvements for NON-LATIN Scripts (CYRILLIC, HAN, ARABIC, KATAKANA, HANGUL, GREEK, BENGALI, ARMENIAN, DEVANAGARI, TAMIL, GEORGIAN, TELUGU, ORIYA, ...)
 - Gender for parsed names with only initials (ex. J. Smith) now return a probability close to 0.5
 https://github.com/namsor/namsor-tools-v2/issues/10
 - Prepared a specific API for translating apanese Names (not active yet)
