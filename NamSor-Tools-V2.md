@@ -166,8 +166,9 @@ https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalfullname_cou
 | countriesTop | CN, TW, HK... | The top 10 likely residence country ISO2 codes |
 | probabilityCalibrated | .89 | The calibrated probability of having guessed right the country of residence (CN) |
 | probabilityCalibratedAlt | 0.92 | The calibrated probability of having guessed right the country of residence as either CN or TW. |
+| score | 41 | A non calibrated Score (use Probability instead) : score = Math.log(getProbaFirst() / getProbaNotFirst()) maxed to 100 |
 
-## origin
+# origin classifier
 This classification model infers the likely country of origin from a name, based on how the name appear in the country of origin. This classifier doen't attempt to classify to any of the melting-pot countries (US, CA, etc.) but would recognize a French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan. 
 The taxonomy classes are :
 https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_origin_country
@@ -187,8 +188,49 @@ uid3|Robert|Durieux|FR|BE|39.63483415843564|1
 uid0|John W.|Smith|GB|IE|21.09482904145537|2
 uid1|Mary|Smith|GB|IE|12.87667003646059|3
 ```
+## origin data output
+{
+  "id": null,
+  "firstName": "Jing",
+  "lastName": "Cao",
+  "countryOrigin": "CN",
+  "countryOriginAlt": "TW",
+  "countriesOriginTop": [
+    "CN",
+    "TW",
+    "HK",
+    "VN",
+    "KR",
+    "MY",
+    "KH",
+    "ID",
+    "DK",
+    "CM"
+  ],
+  "score": 25.613603655787934,
+  "regionOrigin": "Asia",
+  "topRegionOrigin": "Asia",
+  "subRegionOrigin": "Eastern Asia",
+  "probabilityCalibrated": 0.9092268352804216,
+  "probabilityAltCalibrated": 0.9883173013909269
+}
 
-## diaspora
+| Field  | Example | Description |
+| ------------- | ------------- | ------------- |
+| id  | ref12315  | The input identifier |
+| firstName | Jing | The input first name / given name |
+| lastName| Cao | The input last name / surname |
+| countryOrigin | CN | The likely country of origin (ISO2 code) |
+| countryOriginAlt| TW | The best alternative country of origin (ISO2 code) |
+| region | Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| topRegion | Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| subRegion | Eastern Asia | An arbitrary grouping of countries by topRegion/Region/subRegion |
+| countriesOriginTop | CN, TW, HK... | The top 10 likely countries of origin (ISO2 code) |
+| probabilityCalibrated | 0.90 | The calibrated probability of having guessed right the country of origin (CN) |
+| probabilityCalibratedAlt | 0.98 | The calibrated probability of having guessed right the country of origin as either CN or TW. |
+| score | 25 | A non calibrated Score (use Probability instead) : score = Math.log(getProbaFirst() / getProbaNotFirst()) maxed to 100 |
+
+# diaspora classifier
 This classification model infers the ethnicity or likely diaspora from a name, given a geographic context (ex. US, CA, ...) This model attempts to recognize both French, Italian, British, Japanese name etc. as they appear in France, Italy, Great-Britain, Japan, but also as Diaspora French, Italian, British, Japanese would be named in the United-States, for example. 
 The taxonomy classes are :
 https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_country_diaspora
@@ -208,11 +250,50 @@ id12|John W.|Smith|US|British|Irish|27.307137947726286|1
 id15|Robert|Durieux|FR|French|Jewish|75.65330992570755|2
 id14|Elena|Rossi|IT|Italian|Portuguese|46.084654576433834|3
 ```
+## diaspora data output
+{
+  "id": null,
+  "firstName": "Mary",
+  "lastName": "Cao",
+  "score": 12.163977377279767,
+  "ethnicityAlt": "Vietnamese",
+  "ethnicity": "Chinese",
+  "lifted": false,
+  "countryIso2": "US",
+  "ethnicitiesTop": [
+    "Chinese",
+    "Vietnamese",
+    "NativeHawaiian",
+    "HispanoLatino",
+    "Portuguese",
+    "Cambodian",
+    "Italian",
+    "Malays",
+    "Jewish",
+    "Hispanic"
+  ]
+}
 
-## US 'race'/ethnicity
+| Field  | Example | Description |
+| ------------- | ------------- | ------------- |
+| id  | ref12315  | The input identifier |
+| firstName | Mary | The input first name / given name |
+| lastName | Cao | The input last name / surname |
+| countryIso2 | US | The country of residence, the host country (ex. US, CA, NZ, GB) |
+| ethnicity | Chinese | The likely ethnicity |
+| ethnicityAlt | Vietnamese | The best alternative ethnicity |
+| ethnicitiesTop| Chinese, Vietnamese, Korean ... | The top 10 likely ethnicities |
+or TW. |
+| score | 25 | A non calibrated Score : score = Math.log(getProbaFirst() / getProbaNotFirst()) maxed to 100 ; NB: diaspora doesn't have calibrated probabilities YET |
+| lifted | false | Some classifications are 'lifted' by a dictionary rule, instead of the machine learning |
+
+# US 'race'/ethnicity classifier
 This classification model infers the US 'race' / ethnicity from a US name. The geographic context HAS TO BE 'US', or the model will fail. This model outputs race/ethnicity according to US Census taxonomy W_NL (white, non latino), HL (hispano latino), A (asian, non latino), B_NL (black, non latino).
 The taxonomy classes are :
 https://v2.namsor.com/NamSorAPIv2/api2/json/taxonomyClasses/personalname_us_race_ethnicity
+
+This is an independant assessment of the model's accuracy provided by ResearchDone.com : 
+https://www.dropbox.com/s/xkfll1nswqjwdn1/Race%20Classification%20Results.txt
 
 Input :
 ```
@@ -229,8 +310,38 @@ id16|Jordan|Jackson|US|B_NL|W_NL|1.9105209599712982|1
 id12|John W.|Smith|US|W_NL|B_NL|2.783278508661135|2
 id15|Robert|Durieux|US|W_NL|B_NL|1.8889062776993453|3
 ```
+## US 'race'/ethnicity data output
+{
+  "id": null,
+  "firstName": "Mary",
+  "lastName": "Cao",
+  "raceEthnicityAlt": "W_NL",
+  "raceEthnicity": "A",
+  "score": 27.341640697082248,
+  "raceEthnicitiesTop": [
+    "A",
+    "W_NL",
+    "HL",
+    "B_NL"
+  ],
+  "probabilityCalibrated": 0.9104267920103436,
+  "probabilityAltCalibrated": 0.954264449825495
+}
 
-## parse
+| Field  | Example | Description |
+| ------------- | ------------- | ------------- |
+| id  | ref12315  | The input identifier |
+| firstName | Mary | The input first name / given name |
+| lastName | Cao | The input last name / surname |
+| countryIso2 | US | The country of residence, the host country (ex. US, CA, NZ, GB) |
+| raceEthnicity | A | The likely 'race'/ethnicity : W_NL (white, non latino), HL (hispano latino), A (asian, non latino), B_NL (black, non latino) |
+| raceEthnicityAlt | W_NL | The best alternative 'race'/ethnicity |
+| raceEthnicitiesTop | A, W_NL, ... | The likely 'race'/ethnicities |
+| probabilityCalibrated | 0.91 | The calibrated probability of having guessed right the 'race'/ethnicity as A (Asian) |
+| probabilityCalibratedAlt | 0.95 | The calibrated probability of having guessed right the 'race'/ethnicity as either A or W_NL (White Non Latino) |
+| score | 27 | A non calibrated Score (use Probability instead) : score = Math.log(getProbaFirst() / getProbaNotFirst()) maxed to 100 |
+
+# parse classifier
 This classification model is a utility for parsing full names (ex. John Smith or Smith, John) into the first and last name components. The system will detect which part is more likely a given name or a family name, and decide where to split in complex cases (such as aristocratic names, composed names, etc.) 
 
 Input :
