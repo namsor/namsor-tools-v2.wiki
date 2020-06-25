@@ -54,6 +54,10 @@ SCORE	PREC.	RECALL
 6	99%	40%
 7	99%	25%
 ```
+## country ISO2 codes
+Several classifiers will take contextual geographic information as input, or return a country ISO2 code as output. Please find the list of ISO2 country codes,
+https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes/blob/master/all/all.csv
+https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
 
 # classifiers 
 NamSor V2 provides several different classifiers : gender, origin, diaspora, US 'race'/ethnicity ... each classifier learns from each other's input and outputs classification according to a specific taxonomy. 
