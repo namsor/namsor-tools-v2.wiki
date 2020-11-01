@@ -3,6 +3,13 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.11 (2020-10-31)
+- (Infratructure) SSL Certificates updated
+- Improvements for names in Brazil, Pakistan, Indonesia
+- Improvements for gender classification of full names in Pakistan, Indonesia
+- [BETA] added a general name classification API (nameType)
+- added a new SDK for JavaScript
+
 NamSorAPIv2.0.10 (2020-06-08)
 - Gender, Origin, Country improvements for NON-LATIN Scripts (CYRILLIC, HAN, ARABIC, KATAKANA, HANGUL, GREEK, BENGALI, ARMENIAN, DEVANAGARI, TAMIL, GEORGIAN, TELUGU, ORIYA, ...)
 - Gender for parsed names with only initials (ex. J. Smith) now return a probability close to 0.5
