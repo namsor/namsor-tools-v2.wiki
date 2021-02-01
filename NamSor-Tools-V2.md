@@ -4,13 +4,13 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 NamSorAPIv2.0.12 (2021-01-31)
--Improvements for gender classification of full names
--Split Diaspora taxonomy classes Irish,British -> Irish,English,Scottish,Welsh (British remains as first/second best alternative for now)
--Improve Diaspora classification with non LATIN names
--Added Corridor API for classifying names in cross-border contexts (relevant for : diaspora remittances, international travel, foreign direct investment,
+- Improvements for gender classification of full names
+- Split Diaspora taxonomy classes Irish,British -> Irish,English,Scottish,Welsh (British remains as first/second best alternative for now)
+- Improve Diaspora classification with non LATIN names
+- Added Corridor API for classifying names in cross-border contexts (relevant for : diaspora remittances, international travel, foreign direct investment,
 crowdfunding etc.)
--Added a general name classification API (nameType), accuracy in range 90-95%
--[BETA] UI : added an online CSV tool to process files from JavaScript client, append gender, origin, country, diaspora or US 'race'/ethnicity to a list of names in Excel/CSV format. 
+- Added a general name classification API (nameType), accuracy in range 90-95%
+- [BETA] UI : added an online CSV tool to process files from JavaScript client, append gender, origin, country, diaspora or US 'race'/ethnicity to a list of names in Excel/CSV format. 
 
 NamSorAPIv2.0.11 (2020-10-31)
 - (Infratructure) SSL Certificates updated
