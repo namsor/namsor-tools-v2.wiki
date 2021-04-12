@@ -3,6 +3,13 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.14 (2021-04-11)
+============================
+- US 'Race'/Ethnicity : Optionally add header X-OPTION-USRACEETHNICITY-TAXONOMY: USRACEETHNICITY-6CLASSES for two additional classes, AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander). With this option, classifier has 6 classes : W_NL (white, non latino), HL (hispano latino), A (asian, non latino), B_NL (black, non latino), AI_AN (American Indian or Alaskan Native) and PI (Pacific Islander). 
+- [BugFix] Regression on parsing Spanish names without context ES
+https://github.com/namsor/namsor-tools-v2/issues/16
+
+
 NamSorAPIv2.0.13 (2021-03-14)
 - Japanese names : improvements for gender classification (LATIN, HAN / Kanji, KATAKANA) ; translation LATIN->HAN / Kanji and back.
 - Improvements on US 'Race'/Ethnicity model, Diaspora Model
