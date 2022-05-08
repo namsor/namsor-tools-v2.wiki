@@ -4,6 +4,12 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 
+NamSorAPIv2.0.19 (2022-05-08)
+- Fixed rare issue with NaN score/probability
+- Improvements for Minorities/Diversity Analytics in Italy
+- No major change to API (still at v2.namsor.com)
+- Added OPTIONS to CORS for [gender-guesser.com](https://gender-guesser.com/)
+
 NamSorAPIv2.0.18 (2022-01-16)
 - Second batch of improvements on CYRILLIC : Diaspora
 - No major change to API (still at v2.namsor.com), but we're now redirecting namsor.com front-end to the new version namsor.app
