@@ -3,6 +3,11 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.20 (2022-07-28)
+============================
+- Diaspora model enhancements for 7 European countries Italy (IT),France (FR), Germany (DE), Ireland (IE), Netherlands (NL), Belgium (BE), Spain (ES).
+- Added an open endpoint to query the list of countries/regions
+- Added OPTIONS to CORS for [ethnicity-estimate.com] (https://ethnicity-estimate.com/)
 
 NamSorAPIv2.0.19 (2022-05-08)
 - Fixed rare issue with NaN score/probability
