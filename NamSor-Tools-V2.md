@@ -3,8 +3,8 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+
 NamSorAPIv2.0.20 (2022-07-28)
-============================
 - Diaspora model enhancements for 7 European countries Italy (IT),France (FR), Germany (DE), Ireland (IE), Netherlands (NL), Belgium (BE), Spain (ES).
 - Added an open endpoint to query the list of countries/regions
 - Minor back-end changes to support features of the new front-end version [namsor.app] (https://namsor.app/)
