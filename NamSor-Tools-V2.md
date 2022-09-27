@@ -4,6 +4,11 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 
+NamSorAPIv2.0.21 (2022-09-25)
+- Added mandatory email verification before activation of API Key due to abuse
+- Improvements for Indian names gender classification
+- Improvements for classification of Italian names with US "Race"/Ethnicity (issue not full resolved, current recommendation is to combine with Diaspora model)
+
 NamSorAPIv2.0.20 (2022-07-28)
 - Diaspora model enhancements for 7 European countries Italy (IT),France (FR), Germany (DE), Ireland (IE), Netherlands (NL), Belgium (BE), Spain (ES).
 - Added an open endpoint to query the list of countries/regions
