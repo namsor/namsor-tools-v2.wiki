@@ -4,6 +4,11 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 
+NamSorAPIv2.0.22 (2022-12-17)
+- Improvements on names in ARABIC (gender, origin, country)
+- Improvements for Indian names sub-classification
+- Other improvements : Malaysia, Indonesia, Brasil/Portugal, Spain/LatAm
+
 NamSorAPIv2.0.21 (2022-09-25)
 - Added mandatory email verification before activation of API Key due to abuse
 - Improvements for Indian names gender classification
