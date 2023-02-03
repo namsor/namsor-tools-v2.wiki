@@ -3,6 +3,9 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.23 (2023-01-15)
+- Improvements for Indian names sub-classification
+- New taxonomies for Indian names : Religion, Caste Category (General, ST, SC, OST)
 
 NamSorAPIv2.0.22 (2022-12-17)
 - Improvements on names in ARABIC (gender, origin, country)
