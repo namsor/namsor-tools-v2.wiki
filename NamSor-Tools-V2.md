@@ -3,6 +3,10 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.24 (2024-03-12)
+- Added specific endpoints for Indian names : Indian State subclassification, Religion (Hindu, Muslim, Jain, Christian), Caste Category (General, ST, SC, OST)
+- Other improvements on Latin American countries, Portuguese and Spanish names
+
 NamSorAPIv2.0.23 (2023-01-15)
 - Improvements for Indian names sub-classification
 - New taxonomies for Indian names : Religion, Caste Category (General, ST, SC, OST)
