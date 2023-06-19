@@ -3,6 +3,12 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.26 (2023-06-18)
+- added option to return country religion statistics for taxonomies Origin/Country/Diaspora, with header X-OPTION-RELIGION-STATS=True
+- improved AI explainability for Enterprise users (API Key should be set to Explainability=True and API queries with header X-OPTION-EXPLAINABILITY=True)
+- replaced JNBC with gotyai-java 
+- further improved free account abuse/spam detection
+
 NamSorAPIv2.0.25 (2023-05-20)
 - fixed Italian names issue ex Andrea/Rossini (https://github.com/namsor/namsor-tools-v2/issues/23)
 - added AI explainability for Enterprise users (API Key should be set to Explainability=True and API queries with header X-OPTION-EXPLAINABILITY=True)
