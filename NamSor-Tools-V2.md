@@ -3,6 +3,13 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+NamSorAPIv2.0.27 (2023-07-16)
+- added India enpoints to classify first/last names by Religion/Caste/Castegroup/Indian State
+- India caste group General was split as General and General/High Caste
+- Added a finer grained classification by detailed caste
+- Fixed smallish issue on admin CreditAPI
+- further improved free account abuse/spam detection
+
 NamSorAPIv2.0.26 (2023-06-18)
 - added option to return country religion statistics for taxonomies Origin/Country/Diaspora, with header X-OPTION-RELIGION-STATS=True
 - improved AI explainability for Enterprise users (API Key should be set to Explainability=True and API queries with header X-OPTION-EXPLAINABILITY=True)
