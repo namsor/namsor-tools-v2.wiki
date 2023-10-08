@@ -3,6 +3,12 @@ Welcome to the namsor-tools-v2 wiki!
 In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and date of data retrieval. 
 
 # Release Notes
+
+NamSorAPIv2.0.28 (2023-10-08)
+- Added Filipino ethnicity to Diaspora
+- Fixed typo in ethnicity Belarusian
+- Improvements on names in Cyrillic
+
 NamSorAPIv2.0.27 (2023-07-16)
 - added India enpoints to classify first/last names by Religion/Caste/Castegroup/Indian State
 - India caste group General was split as General and General/High Caste
