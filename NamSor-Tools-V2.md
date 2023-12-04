@@ -4,6 +4,13 @@ In scientific papers, please indicate software version (NamSorAPIv2.X.YY) and da
 
 # Release Notes
 
+NamSorAPIv2.0.29 (2023-12-03)
+- Improvements for Albanian and Kosovo Albanian Diaspora Mapping
+- Created a new API for Community Engagement (this option requires a specific licence)
+- Added full name classification for Origin and Diaspora
+- Added first/last name classification for Country
+- Differenciated bw/ regionStat, religionStatAlt and religionStatSynthetic 
+
 NamSorAPIv2.0.28 (2023-10-08)
 - Added Filipino ethnicity to Diaspora
 - Fixed typo in ethnicity Belarusian
